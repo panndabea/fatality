@@ -30,15 +30,28 @@ We start with **types** (our vocabulary), then **parse** the grammar into typed 
 
 ```mermaid
 flowchart LR
-  A[.gmr Grammar File] --> B[Grammar Parser (grammar.ml)]
-  B --> C[Rules (typed rule list)]
-  C --> D[Auto Keymap (keymap_auto.ml)]
-  D --> E[Keymap (game_input ↔ key)]
-  C --> F[Trie Engine (engine.ml)]
-  E --> G[Live REPL (main.ml + keymap.ml)]
+  subgraph Grammar
+    A[.gmr Grammar File]
+    B[Grammar Parser]
+    C[Typed Rules]
+  end
+  subgraph Keymap
+    D[Auto Keymap]
+    E["Keymap (game_input → key)"]
+  end
+  subgraph Engine
+    F[Trie Engine]
+  end
+  subgraph REPL
+    G[Live REPL]
+  end
+
+  A --> B --> C
+  C --> D --> E
+  C --> F
+  E --> G
   F --> G
 
-  classDef default fill:#F9FAFF,stroke:#4C6EF5,color:#1D2433;
 ```
 
 ---
@@ -70,6 +83,12 @@ type keymap = (game_input * physical_key) list
 
 ```mermaid
 classDiagram
+  direction <|-- game_input
+  attack_button <|-- game_input
+  game_input *-- combo
+  combo *-- rule
+  game_input *-- keymap
+
   class direction {
     Up
     Down
@@ -100,12 +119,6 @@ classDiagram
   class keymap {
     list of (game_input * physical_key)
   }
-
-  direction <.. game_input
-  attack_button <.. game_input
-  game_input <.. combo
-  combo <.. rule
-  game_input <.. keymap
 ```
 
 > 👉 With this, we can express **any move in the grammar** in a **type-safe** way. No random strings floating around.
@@ -166,12 +179,15 @@ We:
 
 ```mermaid
 flowchart TB
-  A[Rules (typed)] --> B[Collect distinct game_inputs]
+  A["Rules (typed)"] --> B["Collect distinct game_inputs"]
   B --> C{Split}
-  C -->|Directions| D[Assign up / down / left / right]
-  C -->|Buttons|   E[Assign q / w / e / a / s / d / z / x]
-  D --> F[Keymap]
-  E --> F
+  C --> D["Directions"]
+  C --> E["Buttons"]
+  D --> F["Assign up/down/left/right"]
+  E --> G["Assign q/w/e/a/s/d/z/x"]
+  F --> H["Keymap"]
+  G --> H
+
 ```
 
 ---
@@ -199,15 +215,14 @@ We support **common prefixes** naturally:
 
 ```mermaid
 graph TD
-  R((Root)) --> BP([BP])
-  BP --> FP([FP])
-
-  BP --> M1[Claw Slam !!]
-  BP --> M2[Knockdown !!]
-  BP --> M3[Fist of Death !!]
-
-  FP --> M4[Saibot Blast !!]
-  FP --> M5[Active Duty !!]
+  R((Root))
+  R --> BP[[BP]]
+  BP --> FP[[FP]]
+  BP --> M1["Claw Slam !!"]
+  BP --> M2["Knockdown !!"]
+  BP --> M3["Fist of Death !!"]
+  FP --> M4["Saibot Blast !!"]
+  FP --> M5["Active Duty !!"]
 ```
 
 ---
@@ -303,7 +318,7 @@ Each module has one job:
 ### Dependencies
 
 ```mermaid
-graph LR
+flowchart LR
   Types --> Grammar
   Types --> Keymap_auto
   Types --> Keymap
