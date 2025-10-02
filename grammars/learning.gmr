@@ -1,0 +1,21 @@
+# learning.gmr — klein, übersichtlich, ideal zum Starten
+
+# Einzeltaste: zeigt, dass ein Input mehrere Moves haben kann
+[BP]                        -> Claw Slam (Freddy Krueger)
+[BP]                        -> Knockdown (Sonya)
+[BP]                        -> Fist of Death (Liu Kang)
+
+# Zwei-Tasten-Kombo (reiner Button-Stream)
+[BP] [FP]                   -> Saibot Blast (Noob Saibot)
+[BP] [FP]                   -> Active Duty (Jax)
+
+# Richtungen + Button
+[DOWN] [LEFT] [FP]          -> Shadow Strike (Noob Saibot)
+[RIGHT] [RIGHT] [FK]        -> Flying Knee (Generic)
+[LEFT] [LEFT] [FP]          -> Dash Punch (Generic)
+
+# Block/Tag/Throw/FlipStance als Tokens
+[BLOCK] [FP]                -> Guard Breaker (Generic)
+[THROW]                     -> Body Toss (Generic)
+[FLIPSTANCE] [BP]           -> Stance Punch (Generic)
+[TAG] [BK]                  -> Tag Kick (Generic)

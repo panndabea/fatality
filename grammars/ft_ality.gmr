@@ -1,0 +1,30 @@
+# ft_ality.gmr — etwas umfangreicher, deckt viel Vokabular ab
+
+# 1) Einzeltaste (zeigt: ein Zustand kann mehrere Moves tragen)
+[BP]                        -> Claw Slam (Freddy Krueger)
+[BP]                        -> Knockdown (Sonya)
+[BP]                        -> Fist of Death (Liu Kang)
+
+# 2) Zweierkette: Button -> Button
+[BP] [FP]                   -> Saibot Blast (Noob Saibot)
+[BP] [FP]                   -> Active Duty (Jax)
+[FK] [BK]                   -> Double Kick (Generic)
+[FP] [FP]                   -> One-Two Punch (Generic)
+
+# 3) Richtung + Button
+[DOWN] [LEFT] [FP]          -> Shadow Strike (Noob Saibot)
+[DOWN] [RIGHT] [BP]         -> Fire Burst (Generic)
+[UP] [FP]                   -> Rising Fist (Generic)
+[LEFT] [FP]                 -> Lunge Punch (Generic)
+[RIGHT] [FK]                -> Slide Kick (Generic)
+
+# 4) Doppelte Richtung + Button (klassisch „Dash + Attack“)
+[LEFT] [LEFT] [FP]          -> Dash Punch (Generic)
+[RIGHT] [RIGHT] [FK]        -> Flying Knee (Generic)
+[DOWN] [DOWN] [BK]          -> Leg Grab (Sonya)
+
+# 5) Sonderknöpfe als Modifikatoren
+[BLOCK] [FP]                -> Guard Breaker (Generic)
+[FLIPSTANCE] [BP]           -> Stance Punch (Generic)
+[TAG] [BK]                  -> Tag Kick (Generic)
+[THROW]                     -> Body Toss (Generic)
